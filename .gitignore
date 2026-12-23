@@ -1,0 +1,6 @@
+config/config.php
+.env
+*hospital-backup-*.json
+!hospital-backup-seed.json
+.vscode/
+*.zip
