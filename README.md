@@ -1,140 +1,99 @@
 # Hospital & Diagnostic Center Management Software
 # হাসপাতাল ও ডায়াগনস্টিক সেন্টার ম্যানেজমেন্ট সফটওয়্যার
 
-A complete working prototype for a diagnostic center / clinic — from reception to doctor
-visiting, nurse daily updates from phone, pathology/X-ray/USG reports, billing & costing,
-and a partner/shareholder dashboard with daily accounts.
+Live check: https://hospital.morningit.org/ · https://morningitorg.github.io/hospital-management/
+Repo: https://github.com/morningitorg/hospital-management
 
-রিসেপশন থেকে ডাক্তারের ভিজিট, নার্সের ফোন থেকে দৈনিক আপডেট, প্যাথলজি/এক্স-রে/
-আল্ট্রাসনোগ্রাম রিপোর্ট, বিলিং ও খরচের হিসাব, এবং partner/shareholder-দের জন্য
-প্রতিদিনের আয়-ব্যয়-লাভের ড্যাশবোর্ড — সব এক সফটওয়্যারে।
+Manual code only — **no WordPress, no CMS, no CDN, no build step.**
+Plain HTML + CSS + JavaScript, made to open and edit in **VS Code** and deploy
+by uploading the folder as-is. Relative paths (`assets/...`) work both on the
+subdomain root and on the GitHub Pages subpath.
 
-## Files / ফাইলসমূহ
+## VS Code edit guide — which file for what
 
-| File | Purpose |
+| File | Edit here |
 |---|---|
-| `index.html` | The whole software — single-page app, self-contained CSS/JS, no CDN, works offline |
-| `hospital-backup-seed.json` | Seed/backup file in the exact backup format (importable from Settings) |
-| `README.md` | This document — format, modules, data model, deployment, roadmap |
-| `../hospital-management.zip` | Zip of this folder, ready to upload to Hostinger / GitHub |
+| `index.html` | Page shell only: title, meta/CSP, CSS/JS links. Rarely touched. |
+| `assets/css/style.css` | All design: colors (`:root` variables), layout, cards, tables, A5 token / report / bill print styles, mobile bottom navigation. |
+| `assets/js/data.js` | **Data you will change most:** `TESTS` catalog (name, price, reference range) and `seed()` demo data — center name/address/phone, doctors, partners, patients, **demo users/passwords**, visits, reports, bills, tickets. |
+| `assets/js/app.js` | All screens and logic: login/signup + bot check, role dashboards, reception token, doctor, nurse, lab, billing, patients, partner, patient portal, tickets, admin, print, backup export/import, event delegation. |
+| `hospital-backup-seed.json` | Seed data in backup format (Admin → Import backup). Regenerate after editing `seed()` if needed. |
+| `SECURITY.md` | Security/bot-check audit, what was fixed, production checklist. |
 
-## How to run / কীভাবে চালাবেন
+Local check in VS Code: use the *Live Server* extension on `index.html`, or run
+`python3 -m http.server 8000` in this folder and open `http://localhost:8000`.
+Note: data is stored per browser in localStorage (`hm_v2`). After editing
+`seed()` in `data.js`, click **Admin → Reset demo data** (or clear site data)
+to see the new seed; otherwise the old saved data keeps showing.
 
-- **Locally:** double-click `index.html`, or serve the folder: `python3 -m http.server`
-- **Online:** upload `index.html` to any static hosting (Hostinger subdomain, GitHub Pages, Netlify).
-- Data is stored in the browser `localStorage` (key: `hospitalMgmtV1`), seeded with demo
-  data on first open so the dashboard looks alive immediately.
-- Mobile responsive — nurses can submit daily updates from a phone browser.
+## Demo logins (click on login screen to fill; bot-check math still required)
 
-## Modules / মডিউলসমূহ
+| Role | User ID | Password |
+|---|---|---|
+| Admin | admin | admin123 |
+| Doctor | doctor | doctor123 |
+| Nurse | nurse | nurse123 |
+| Reception | reception | reception123 |
+| Lab | lab | lab123 |
+| Partner/Shareholder | partner | partner123 |
+| Patient | patient | patient123 |
+| Manager | manager | manager123 |
 
-### 1. Dashboard · ড্যাশবোর্ড (Partner / Shareholder)
-- Today income, expense, profit, patient count, test count, doctor visits, pending reports, total due
-- Last 7 days income vs expense bar chart
-- Today costing breakdown by category (reagent, film/USG, salary, utility, commission…)
-- Pending reports, today's doctor visits, latest nurse updates — all live
+New patients can sign up from the login screen. Sign in with Google/Facebook
+buttons are UI only; production use needs OAuth client configuration + backend.
 
-### 2. Reception · রিসেপশন
-- New patient registration (name, mobile, age, gender, address, blood group, problem)
-- Doctor selection, visit type (new / follow-up / report show / emergency)
-- Automatic token/serial for today's queue; search by name/phone; waiting → done status
+## Features
 
-### 3. Doctor · ডাক্তার
-- Visit list with diagnosis/prescription note
-- Order tests by name — ordered tests automatically appear in Lab as **pending**
-- Follow-up date, visit fee, contact note (e.g. inform patient on WhatsApp when report ready)
+- **Accounts & roles:** separate ID/password per user, role-based dashboards
+  (each role sees only its section; Admin sees everything), patient signup,
+  Google/Facebook UI, honeypot + math bot check, login lockout, session timeout.
+- **Admin:** create users, change role, suspend/activate, remove users (frequent
+  staff change), center settings, backup export/import, and **tick/select which
+  pathology tests are available** at this clinic (machine availability) — only
+  ticked tests appear in any selection list.
+- **Doctor:** own patients checked at clinic/chamber, diagnosis,
+  prescription/medicine, follow-up date/result, current status, emergency
+  tickets from his patients, reply/close.
+- **Patient portal:** all test reports (soft copy auto), doctor diagnosis +
+  prescribed medicine, hard-copy-ready notification, receive request,
+  emergency ticket to doctor.
+- **Nurse:** bed/cabin patient list and count, treatment condition, which
+  doctor's patient, medicine/saline/care details, daily phone update
+  (shift, vitals, task, note).
+- **Partner/Shareholder:** daily income/expense/profit, own commission,
+  referred patients and discount amount, live by date.
+- **Tickets/complaints:** patient/nurse/doctor/staff create tickets; visible to
+  Admin, Partner/Shareholder, Manager and Management; emergency tickets reach
+  the doctor.
+- **Reception:** patient registration, per-doctor daily serial token,
+  **A5 token print**, hard-copy ready/delivered handling.
+- **Pathology/Lab:** 26 tests (blood, urine, stool, ECG, X-ray, USG, Echo and
+  more), selection dropdown only (no typing), result/remark,
+  pending/ready/delivered, hard-copy status, printable report. Soft copy
+  auto-appears in patient portal.
+- **Billing & costing receipt:** test cost, nurse medicine/injection pushed,
+  medicine bought separately, bed/cabin, bua/aya bill/bakshish, separate nurse
+  cost, doctor cost, other, discount, and advance amount/how/when — full
+  details on printed receipt.
+- **Date-wise data:** date filter/search across dashboard, serial, reports,
+  bills, expenses and updates; daily serial restart per doctor.
+- WhatsApp patient contact, expense entry, daily closing.
 
-### 4. Nurse Daily Update · নার্স আপডেট (mobile-first)
-- Nurse name, shift (morning/evening/night), ward/bed, patient
-- Vitals: BP, temperature, pulse, SpO₂
-- Task done (medicine, dressing, IV…), note — submitted from phone, visible on dashboard instantly
+## Deploy (upload the whole folder, keep structure)
 
-### 5. Pathology / Lab · প্যাথলজি
-- Test catalog with prices & reference ranges (26 tests seeded):
-  CBC, Hb, ESR, Blood Sugar FBS/RBS, HbA1c, Lipid Profile, LFT, RFT/Creatinine,
-  Blood Grouping, Dengue NS1, Typhoid Widal, HBsAg, Anti-HCV, Electrolytes, TSH,
-  Urine R/E, Stool R/E, Pregnancy Test, ECG, X-Ray Chest, X-Ray L/S Spine,
-  USG Whole Abdomen, USG Pregnancy, USG KUB, Echocardiogram
-- Add/delete tests, search & filter by category (Blood / Urine-Stool / Imaging / Cardiac)
-- Create report: patient + test + result value + remark/impression (for X-ray/USG)
-- Status flow: **pending → ready → delivered**
-- Print patient report (center letterhead, patient info, result vs reference range, signature lines)
+- Hostinger: upload `index.html` + `assets/` (+ docs) to the
+  `hospital.morningit.org` document root (`public_html/hospital/`), keep SSL
+  forced. Do not upload only `index.html` — it now links `assets/css/style.css`,
+  `assets/js/data.js`, `assets/js/app.js`.
+- GitHub: commit the whole folder to `morningitorg/hospital-management`
+  (Pages from `main` root). Relative asset paths work under the
+  `/hospital-management/` subpath.
+- Backup: Admin → Export backup JSON; restore with Import backup.
 
-### 6. Billing & Costing · বিলিং ও হিসাব
-- Invoice: description, total, discount, paid, due auto-calculated, payment method (Cash/bKash/Nagad/Bank/Card)
-- Collect due in one click; print money receipt/invoice
-- Expense entry by category — feeds dashboard costing & profit instantly
-- Daily closing summary: billed, collected, due, expense, net profit (shareholder settlement basis)
+## Production note
 
-### 7. Patients · রোগী
-- Search by name/phone/ID; visit count, report count, outstanding due
-- Full history per patient (visits, reports, invoices)
-- Follow-up date + one-tap WhatsApp contact link (pre-filled Bengali message)
-
-### 8. Settings & Backup · সেটিংস ও ব্যাকআপ
-- Center name/phone/address (used on printed report & invoice)
-- Add doctors
-- **Export backup JSON** (download), **Import backup JSON**, reset demo data
-
-## Roles / ভূমিকা
-Role switcher in the top bar: Partner/Shareholder, Reception, Doctor, Nurse,
-Lab Technologist, Admin — each role lands on its own working view.
-(In the production Laravel version these become real login accounts with permissions.)
-
-## Data Model / ডেটা মডেল
-
-```json
-{
-  "center":  { "name": "...", "phone": "...", "address": "..." },
-  "doctors": ["Dr. ...", "..."],
-  "tests":   [{ "id", "name", "category", "price", "ref" }],
-  "patients":[{ "id": "P-1001", "name", "phone", "age", "gender", "address", "blood", "problem", "created" }],
-  "queue":   [{ "id", "patientId", "doctor", "token", "status": "waiting|done", "date", "type" }],
-  "visits":  [{ "id", "patientId", "doctor", "note", "tests", "followup", "fee", "contact", "date" }],
-  "nurseUpdates": [{ "id", "nurse", "shift", "ward", "patientId", "bp", "temp", "pulse", "spo2", "task", "note", "date", "time" }],
-  "lab":     [{ "id", "patientId", "test", "result", "ref", "price", "status": "pending|ready|delivered", "remark", "date" }],
-  "invoices":[{ "id": "INV-2001", "patientId", "desc", "total", "discount", "paid", "method", "date" }],
-  "expenses":[{ "id", "category", "amount", "note", "date" }],
-  "counters":{ "patient": 1007, "invoice": 2006, "token": 5 }
-}
-```
-
-## Backup Format / ব্যাকআপ ফরম্যাট
-The backup is one JSON file containing the full data model above
-(see `hospital-backup-seed.json` for a complete example). Export from
-Settings → *Export Backup JSON*; restore anywhere via *Import Backup*.
-Recommended: export daily and keep copies in Google Drive.
-
-## Deployment / ডিপ্লয়মেন্ট
-
-### Hostinger subdomain (suggested: `hospital.morningit.org`)
-1. hPanel → Domains → Subdomains → create `hospital` (document root e.g. `public_html/hospital`)
-2. File Manager / FTP → upload `index.html` (and optionally this README + seed JSON) into that folder
-3. Open `https://hospital.morningit.org` — enable free SSL in hPanel if not automatic
-4. Each staff phone/computer browser keeps its own localStorage data in this prototype —
-   use Backup export/import to move data between devices until the server version is live.
-
-### GitHub
-1. Create repo (e.g. `morningitorg/hospital-management`)
-2. Push this folder; enable GitHub Pages (Settings → Pages → branch `main`, root)
-3. Or connect the repo to Hostinger Git deployment pointing at the subdomain folder.
-
-## Production Roadmap — Laravel + MySQL / ভবিষ্যৎ পরিকল্পনা
-This prototype validates the workflow & screens. For multi-user real operation:
-
-1. **Backend:** Laravel 11 + MySQL — tables mirror the data model above
-   (`patients`, `appointments`, `visits`, `nurse_updates`, `tests`, `lab_reports`,
-   `invoices`, `invoice_items`, `expenses`, `users` with roles).
-2. **Auth & roles:** reception / doctor / nurse / lab / partner logins, permission middleware.
-3. **Multi-device sync:** one central database — nurse phone update appears on partner
-   dashboard in real time (polling or Laravel Reverb websockets).
-4. **Report delivery:** SMS/WhatsApp API notification when report status → ready;
-   patient portal link with report PDF (DomPDF) + QR code verification.
-5. **Accounts:** partner share %, daily/monthly profit distribution report, doctor commission,
-   reagent stock/inventory with low-stock alert, barcode sample labels.
-6. **Compliance:** audit log (who changed what), daily automatic DB backup, role-based data access.
-
-## Notes / নোট
-- UI language: Bengali script + proper English (no Banglish).
-- Prices in the seed catalog are demo values — edit from Pathology → Test Catalog.
-- Demo patient phone numbers are placeholders.
+This is a deployable front-end prototype. Real passwords, Google/Facebook
+OAuth and multi-device shared data need a real backend (Laravel + MySQL
+recommended) with hashed passwords, server-side role authorization, audit logs
+and automated backups before real patient data is stored. See `SECURITY.md`.
+Do not use demo passwords in production.
