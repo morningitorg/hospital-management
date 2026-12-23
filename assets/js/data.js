@@ -4,8 +4,8 @@
    - seed() demo data: center, doctors, partners, patients,
      demo users (username/pass/role), visits, reports, bills...
    Changing demo passwords: edit users inside seed() below.
-   NOTE: existing browsers keep old localStorage data; use
-   Admin > Reset demo data or Import backup to load new seed.
+   NOTE: database version loads live data from MySQL via api/state.php;
+   seed() is only the empty/fallback shape. Demo seed lives in install.php.
    ============================================================ */
 "use strict";
 const TESTS=[["CBC",400,"4.0-11.0"],["Hemoglobin (Hb)",250,"12-16 g/dL"],["ESR",200,"0-20"],["Blood Sugar (FBS)",200,"3.9-5.5"],["Blood Sugar (RBS)",200,"<7.8"],["HbA1c",900,"<5.7%"],["Lipid Profile",1000,"See report"],["Liver Function Test (LFT)",1200,"See report"],["Kidney Function / Creatinine",600,"0.6-1.3"],["Dengue NS1",700,"Negative"],["Widal Test (Typhoid)",500,"Negative"],["HBsAg",600,"Negative"],["Anti-HCV",800,"Negative"],["TSH",700,"0.4-4.2"],["Urine R/E",300,"Normal"],["Stool R/E",300,"Normal"],["ECG",500,"Normal"],["X-Ray Chest P/A",700,"Normal"],["X-Ray Spine",900,"Normal"],["Ultrasonogram Abdomen",1200,"Normal"],["Ultrasonogram Pregnancy",1000,"See report"],["Ultrasonogram KUB",1100,"Normal"],["Echocardiogram",2500,"Normal"],["Blood Grouping",250,"-"],["Serum Electrolytes",900,"See report"],["CRP",700,"<6"]];
