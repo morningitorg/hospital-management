@@ -1,0 +1,520 @@
+{
+  "center": {
+    "name": "City Diagnostic & Clinic",
+    "phone": "+880 1707-240307",
+    "address": "Rohanpur, Gomastapur, Chapainawabganj 6320"
+  },
+  "doctors": [
+    "Dr. A. Rahman, MBBS (Medicine)",
+    "Dr. S. Khatun, MBBS, FCPS (Gynae)",
+    "Dr. M. Islam, MBBS (General)"
+  ],
+  "tests": [
+    {
+      "id": "mxzyn5sk2cyuh0.3089098005992018",
+      "name": "CBC (Complete Blood Count)",
+      "category": "Blood · রক্ত",
+      "price": 400,
+      "ref": "Hb 12–16 g/dL, WBC 4–11 ×10⁹/L"
+    },
+    {
+      "id": "mxzyn5skfw65l0.7576496600604995",
+      "name": "Hemoglobin (Hb)",
+      "category": "Blood · রক্ত",
+      "price": 200,
+      "ref": "12–16 g/dL (F), 13–17 g/dL (M)"
+    },
+    {
+      "id": "mxzyn5skwxtuf0.027226349895349222",
+      "name": "ESR",
+      "category": "Blood · রক্ত",
+      "price": 200,
+      "ref": "0–20 mm in 1st hour"
+    },
+    {
+      "id": "mxzyn5sk0depz0.7793173509982422",
+      "name": "Blood Sugar (FBS)",
+      "category": "Blood · রক্ত",
+      "price": 150,
+      "ref": "3.9–5.5 mmol/L (fasting)"
+    },
+    {
+      "id": "mxzyn5skd8x6n0.2252306491668835",
+      "name": "Blood Sugar (RBS)",
+      "category": "Blood · রক্ত",
+      "price": 150,
+      "ref": "< 7.8 mmol/L (random)"
+    },
+    {
+      "id": "mxzyn5skh16ij0.963197316108167",
+      "name": "HbA1c",
+      "category": "Blood · রক্ত",
+      "price": 900,
+      "ref": "< 5.7% normal"
+    },
+    {
+      "id": "mxzyn5skk4krj0.06881873689857276",
+      "name": "Lipid Profile",
+      "category": "Blood · রক্ত",
+      "price": 1000,
+      "ref": "Total Cholesterol < 200 mg/dL"
+    },
+    {
+      "id": "mxzyn5skaqx5j0.748626814380162",
+      "name": "LFT (Liver Function Test)",
+      "category": "Blood · রক্ত",
+      "price": 1200,
+      "ref": "SGPT up to 40 U/L"
+    },
+    {
+      "id": "mxzyn5skejhpb0.4426799610136368",
+      "name": "RFT / Serum Creatinine",
+      "category": "Blood · রক্ত",
+      "price": 600,
+      "ref": "0.6–1.2 mg/dL"
+    },
+    {
+      "id": "mxzyn5sk2sqc10.36846676324300975",
+      "name": "Blood Grouping & Rh",
+      "category": "Blood · রক্ত",
+      "price": 200,
+      "ref": "—"
+    },
+    {
+      "id": "mxzyn5sk6g2xp0.7840252794302246",
+      "name": "Dengue NS1 Antigen",
+      "category": "Blood · রক্ত",
+      "price": 800,
+      "ref": "Negative"
+    },
+    {
+      "id": "mxzyn5skvtr0s0.5142309261780396",
+      "name": "Typhoid Widal Test",
+      "category": "Blood · রক্ত",
+      "price": 500,
+      "ref": "Titre < 1:80"
+    },
+    {
+      "id": "mxzyn5skbixpk0.016739110512841826",
+      "name": "HBsAg (Hepatitis B)",
+      "category": "Blood · রক্ত",
+      "price": 600,
+      "ref": "Negative"
+    },
+    {
+      "id": "mxzyn5skkzi7a0.3367660973514378",
+      "name": "Anti-HCV",
+      "category": "Blood · রক্ত",
+      "price": 800,
+      "ref": "Negative"
+    },
+    {
+      "id": "mxzyn5skwazvt0.666800987555931",
+      "name": "Serum Electrolytes",
+      "category": "Blood · রক্ত",
+      "price": 900,
+      "ref": "Na 135–145, K 3.5–5.0 mmol/L"
+    },
+    {
+      "id": "mxzyn5skxfe6y0.43980362618592483",
+      "name": "TSH",
+      "category": "Blood · রক্ত",
+      "price": 800,
+      "ref": "0.4–4.2 mIU/L"
+    },
+    {
+      "id": "mxzyn5sk5hsc20.9619488277334765",
+      "name": "Urine R/E",
+      "category": "Urine/Stool",
+      "price": 250,
+      "ref": "Pus cell 0–5 /HPF"
+    },
+    {
+      "id": "mxzyn5sk528qd0.4029765960672981",
+      "name": "Stool R/E",
+      "category": "Urine/Stool",
+      "price": 250,
+      "ref": "No ova/parasite"
+    },
+    {
+      "id": "mxzyn5skujx0p0.7401493802168015",
+      "name": "Urine Pregnancy Test",
+      "category": "Urine/Stool",
+      "price": 300,
+      "ref": "Negative / Positive"
+    },
+    {
+      "id": "mxzyn5skxc4dc0.20339040662791674",
+      "name": "ECG",
+      "category": "Cardiac",
+      "price": 400,
+      "ref": "Normal sinus rhythm"
+    },
+    {
+      "id": "mxzyn5skrlzp60.01969229675071238",
+      "name": "X-Ray Chest P/A",
+      "category": "Imaging · ইমেজিং",
+      "price": 600,
+      "ref": "Normal lung fields"
+    },
+    {
+      "id": "mxzyn5skkm9o20.6928146066065674",
+      "name": "X-Ray L/S Spine",
+      "category": "Imaging · ইমেজিং",
+      "price": 700,
+      "ref": "—"
+    },
+    {
+      "id": "mxzyn5sk1udg20.8905908315165231",
+      "name": "USG of Whole Abdomen",
+      "category": "Imaging · ইমেজিং",
+      "price": 1200,
+      "ref": "Normal study"
+    },
+    {
+      "id": "mxzyn5skp4t3n0.9038527860053441",
+      "name": "USG of Pregnancy Profile",
+      "category": "Imaging · ইমেজিং",
+      "price": 1000,
+      "ref": "Single live fetus"
+    },
+    {
+      "id": "mxzyn5sktw3u90.08773197491078055",
+      "name": "USG of KUB",
+      "category": "Imaging · ইমেজিং",
+      "price": 1100,
+      "ref": "Normal kidneys & bladder"
+    },
+    {
+      "id": "mxzyn5skbwg1l0.7122089809407863",
+      "name": "Echocardiogram",
+      "category": "Cardiac",
+      "price": 2500,
+      "ref": "EF 55–70%"
+    }
+  ],
+  "patients": [
+    {
+      "id": "P-1001",
+      "name": "Md. Rahim Uddin",
+      "phone": "01711000001",
+      "age": 45,
+      "gender": "Male · পুরুষ",
+      "address": "Rohanpur, Gomastapur",
+      "blood": "B+",
+      "problem": "জ্বর ও দুর্বলতা",
+      "created": "2026-12-23"
+    },
+    {
+      "id": "P-1002",
+      "name": "Fatema Begum",
+      "phone": "01711000002",
+      "age": 32,
+      "gender": "Female · মহিলা",
+      "address": "Gomastapur, Chapainawabganj",
+      "blood": "O+",
+      "problem": "পেট ব্যথা",
+      "created": "2026-12-23"
+    },
+    {
+      "id": "P-1003",
+      "name": "Abdul Karim",
+      "phone": "01711000003",
+      "age": 58,
+      "gender": "Male · পুরুষ",
+      "address": "Nachole",
+      "blood": "A+",
+      "problem": "ডায়াবেটিস ফলো-আপ",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "P-1004",
+      "name": "Shirin Akter",
+      "phone": "01711000004",
+      "age": 27,
+      "gender": "Female · মহিলা",
+      "address": "Rohanpur",
+      "blood": "AB+",
+      "problem": "গর্ভাবস্থা পরীক্ষা",
+      "created": "2026-12-23"
+    },
+    {
+      "id": "P-1005",
+      "name": "Hasan Ali",
+      "phone": "01711000005",
+      "age": 39,
+      "gender": "Male · পুরুষ",
+      "address": "Shibganj",
+      "blood": "O-",
+      "problem": "বুকে ব্যথা",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "P-1006",
+      "name": "Nasrin Sultana",
+      "phone": "01711000006",
+      "age": 51,
+      "gender": "Female · মহিলা",
+      "address": "Bholahat",
+      "blood": "B-",
+      "problem": "থাইরয়েড সমস্যা",
+      "created": "2026-12-23"
+    }
+  ],
+  "queue": [
+    {
+      "id": "mxzyn5skaskt4",
+      "patientId": "P-1001",
+      "doctor": "Dr. A. Rahman, MBBS (Medicine)",
+      "token": 1,
+      "status": "done",
+      "date": "2026-12-23",
+      "type": "New Visit · নতুন"
+    },
+    {
+      "id": "mxzyn5sk9w9si",
+      "patientId": "P-1002",
+      "doctor": "Dr. S. Khatun, MBBS, FCPS (Gynae)",
+      "token": 2,
+      "status": "waiting",
+      "date": "2026-12-23",
+      "type": "New Visit · নতুন"
+    },
+    {
+      "id": "mxzyn5sk5kma3",
+      "patientId": "P-1004",
+      "doctor": "Dr. S. Khatun, MBBS, FCPS (Gynae)",
+      "token": 3,
+      "status": "waiting",
+      "date": "2026-12-23",
+      "type": "Report Show · রিপোর্ট দেখানো"
+    },
+    {
+      "id": "mxzyn5skwjehr",
+      "patientId": "P-1006",
+      "doctor": "Dr. A. Rahman, MBBS (Medicine)",
+      "token": 4,
+      "status": "waiting",
+      "date": "2026-12-23",
+      "type": "Follow-up · ফলো-আপ"
+    }
+  ],
+  "visits": [
+    {
+      "id": "mxzyn5skn8i6m",
+      "patientId": "P-1001",
+      "doctor": "Dr. A. Rahman, MBBS (Medicine)",
+      "note": "Viral fever suspected. Paracetamol advice, CBC + Dengue NS1 ordered.",
+      "tests": "CBC (Complete Blood Count), Dengue NS1 Antigen",
+      "followup": "2026-12-26",
+      "fee": 500,
+      "contact": "রিপোর্ট হলে WhatsApp-এ জানাতে হবে",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "mxzyn5sk9eptp",
+      "patientId": "P-1003",
+      "doctor": "Dr. A. Rahman, MBBS (Medicine)",
+      "note": "Diabetes controlled. Continue medicine, repeat HbA1c after 3 months.",
+      "tests": "HbA1c, Blood Sugar (FBS)",
+      "followup": "2027-01-22",
+      "fee": 400,
+      "contact": "",
+      "date": "2026-12-22"
+    }
+  ],
+  "nurseUpdates": [
+    {
+      "id": "mxzyn5skceo2g",
+      "nurse": "Nurse Fatema",
+      "shift": "Morning · সকাল",
+      "ward": "Ward-1, Bed-3",
+      "patientId": "P-1001",
+      "bp": "120/80",
+      "temp": "101.2",
+      "pulse": "88",
+      "spo2": "98",
+      "task": "Medicine given, IV saline running",
+      "note": "জ্বর কিছুটা কমেছে",
+      "date": "2026-12-23",
+      "time": "09:15"
+    },
+    {
+      "id": "mxzyn5sk24n38",
+      "nurse": "Nurse Rina",
+      "shift": "Morning · সকাল",
+      "ward": "Ward-2, Bed-1",
+      "patientId": "P-1004",
+      "bp": "110/70",
+      "temp": "98.4",
+      "pulse": "76",
+      "spo2": "99",
+      "task": "Vitals checked, USG-এর জন্য প্রস্তুত",
+      "note": "রোগী স্থিতিশীল",
+      "date": "2026-12-23",
+      "time": "10:05"
+    }
+  ],
+  "lab": [
+    {
+      "id": "mxzyn5skzriyy",
+      "patientId": "P-1001",
+      "test": "CBC (Complete Blood Count)",
+      "result": "Hb 11.8 g/dL, WBC 9.2",
+      "ref": "Hb 12–16 g/dL, WBC 4–11 ×10⁹/L",
+      "price": 400,
+      "status": "ready",
+      "remark": "",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "mxzyn5skk9u7w",
+      "patientId": "P-1001",
+      "test": "Dengue NS1 Antigen",
+      "result": "",
+      "ref": "Negative",
+      "price": 800,
+      "status": "pending",
+      "remark": "",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "mxzyn5sk9qspe",
+      "patientId": "P-1002",
+      "test": "USG of Whole Abdomen",
+      "result": "",
+      "ref": "Normal study",
+      "price": 1200,
+      "status": "pending",
+      "remark": "",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "mxzyn5skzcsu4",
+      "patientId": "P-1003",
+      "test": "HbA1c",
+      "result": "6.8%",
+      "ref": "< 5.7% normal",
+      "price": 900,
+      "status": "delivered",
+      "remark": "Diabetes range — doctor follow-up advised.",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "mxzyn5skctuxc",
+      "patientId": "P-1005",
+      "test": "ECG",
+      "result": "Normal sinus rhythm",
+      "ref": "Normal sinus rhythm",
+      "price": 400,
+      "status": "ready",
+      "remark": "",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "mxzyn5skxp0k9",
+      "patientId": "P-1006",
+      "test": "TSH",
+      "result": "5.9 mIU/L",
+      "ref": "0.4–4.2 mIU/L",
+      "price": 800,
+      "status": "ready",
+      "remark": "Slightly high.",
+      "date": "2026-12-23"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "INV-2001",
+      "patientId": "P-1001",
+      "desc": "Doctor visit + CBC + Dengue NS1",
+      "total": 1700,
+      "discount": 100,
+      "paid": 1600,
+      "method": "Cash · নগদ",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "INV-2002",
+      "patientId": "P-1002",
+      "desc": "USG of Whole Abdomen",
+      "total": 1200,
+      "discount": 0,
+      "paid": 500,
+      "method": "bKash",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "INV-2003",
+      "patientId": "P-1003",
+      "desc": "Visit + HbA1c + FBS",
+      "total": 1450,
+      "discount": 50,
+      "paid": 1400,
+      "method": "Cash · নগদ",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "INV-2004",
+      "patientId": "P-1006",
+      "desc": "TSH test",
+      "total": 800,
+      "discount": 0,
+      "paid": 800,
+      "method": "Cash · নগদ",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "INV-2005",
+      "patientId": "P-1005",
+      "desc": "ECG + X-Ray Chest",
+      "total": 1000,
+      "discount": 0,
+      "paid": 1000,
+      "method": "Nagad",
+      "date": "2026-12-22"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "mxzyn5skn3o5w",
+      "category": "Lab Reagent · রিএজেন্ট",
+      "amount": 3500,
+      "note": "CBC reagent + Dengue kit",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "mxzyn5skd6iif",
+      "category": "X-Ray Film / USG",
+      "amount": 1200,
+      "note": "X-ray film 1 box",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "mxzyn5skwwk6b",
+      "category": "Electricity / Utility",
+      "amount": 800,
+      "note": "Generator fuel",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "mxzyn5skl7inv",
+      "category": "Staff Salary · বেতন",
+      "amount": 6000,
+      "note": "Daily wage — lab assistant",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "mxzyn5skh0z0l",
+      "category": "Medicine / Consumable",
+      "amount": 950,
+      "note": "Gloves, syringe, cotton",
+      "date": "2026-12-22"
+    }
+  ],
+  "counters": {
+    "patient": 1007,
+    "invoice": 2006,
+    "token": 5
+  }
+}
