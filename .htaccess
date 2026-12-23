@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "no-referrer"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+<FilesMatch "(config\.php|\.sql|\.md|\.json|\.zip)$">
+  Require all denied
+</FilesMatch>
+# Allow the public seed json only if needed: rename it if your host blocks it.

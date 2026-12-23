@@ -1,61 +1,55 @@
-# Security & Bot Check — Hospital Management Software
+# Security — full database version
 
-Audit date: 2026-12-23. Scope: `index.html`, `assets/css/style.css`,
-`assets/js/data.js`, `assets/js/app.js`. Manual code only, no WordPress/CMS.
+Implemented:
+- Passwords: `password_hash()` / `password_verify()` (never plain text in DB).
+- PDO prepared statements everywhere (`EMULATE_PREPARES=false`).
+- Session cookie: HttpOnly, SameSite=Lax, Secure on HTTPS; session ID
+  regenerated on login/OAuth; 30-minute inactivity timeout.
+- CSRF token required on every POST API call (`X-CSRF-Token` header).
+- Server-side role authorization: `api/state.php` filters what each role can
+  read (patient = own records only) and ignores writes to collections the
+  role may not write; patient ticket/report writes are ownership-checked.
+- Bot check: server-side math captcha (answer in session) + honeypot on
+  login/signup/forgot-password; login lockout via `login_attempts` table
+  (5 fails / 5 min).
+- Forgot password (`api/password.php`): 256-bit random token, only its
+  SHA-256 hash stored (`password_resets`), 1-hour expiry, single-use,
+  previous tokens invalidated on new request/reset, rate limit 5/hour per
+  IP + 3/hour per user, identical response for existing/non-existing
+  accounts (no enumeration), reset link sent only to the account's email
+  via `mail()`. Successful reset (or Admin → Reset password) bumps
+  `users.auth_version`, invalidating all existing sessions of that user,
+  and clears their login lockout. Admin reset requires an admin session
+  + CSRF.
+- OAuth: state parameter verified, secrets only in server `config/config.php`.
+- `config/config.php` gitignored + excluded from zip; `config/.htaccess`
+  denies web access; root `.htaccess`: no directory listing, security
+  headers, blocks direct download of config/sql/md/json/zip.
+- Frontend: CSP meta, output escaping (`esc()`), no inline handlers/eval.
+- Installer protected by `install_key`; delete `install.php` after install.
+- `noindex, nofollow` while demo accounts exist.
 
-## Findings fixed in this refactor
+Production checklist before real patient data:
+1. Change/remove all demo passwords; delete `install.php`.
+2. Fill OAuth keys only on server; set Facebook app Live + App Review if needed.
+3. Force HTTPS (Hostinger SSL), keep PHP updated (8.1+ recommended).
+4. Daily MySQL backup in hPanel + Admin → Export backup before big changes.
+5. Remove demo-account buttons from login screen (`assets/js/app.js`)
+   and the `noindex` meta only when ready for public indexing.
 
-1. **Inline event handlers removed (XSS / CSP).** All `onclick` / `onchange` /
-   `oninput` attributes (which interpolated record IDs into JavaScript strings —
-   a crafted imported backup ID could break out of the string) were replaced
-   with `data-action` / `data-change` / `data-input` attributes and one
-   delegated listener in `app.js`. IDs now travel through `dataset`, never
-   through code. This also lets the Content-Security-Policy forbid inline
-   scripts entirely.
-2. **Content-Security-Policy added** (meta): `default-src 'self'`,
-   `script-src 'self'`, `object-src 'none'`, `base-uri 'self'`,
-   `form-action 'self'`, images/fonts/connect limited to same origin.
-   `style-src` still allows `'unsafe-inline'` because templates use inline
-   `style=` attributes for layout only (no user data in styles).
-3. **`noindex, nofollow` + `referrer: no-referrer`** added — this demo ships
-   with published demo passwords, so search engines must not index it and
-   outbound clicks must not leak the URL.
-4. **Bot check on login and signup:** hidden honeypot field (bots that fill
-   every field are rejected) + simple math captcha (`a + b = ?`, regenerated
-   on every login-screen render and after failures).
-5. **Login attempt limit / lockout:** 5 wrong attempts lock login for
-   5 minutes (counter in `localStorage`, cleared on success).
-6. **Session timeout:** 30 minutes of inactivity logs the user out
-   (checked every minute and on every render; activity extends the session).
-7. **Password fields:** all password inputs are `type="password"` with proper
-   `autocomplete` (`current-password` / `new-password`). The Admin
-   create-user password field previously rendered as plain text — fixed.
-8. **Weak default password removed:** Admin create-user no longer defaults to
-   `123456`; a password of at least 6 characters and a valid unique User ID
-   (`A–Z a–z 0–9 _ . -`, 3–40 chars) are required. Same validation on signup.
-9. **Backup import validation:** imported JSON must contain all expected
-   sections with array types before it replaces current data; anything else
-   is rejected instead of corrupting the app state.
-10. **Output escaping audited:** user-entered values are rendered through
-    `esc()` (`& < > " '`); remaining unescaped interpolations were internal
-    constants, money/number formatting, or fixed labels. Fixed the unescaped
-    ticket date and reply-input ID. No `eval`, no `document.write`, no
-    external scripts/CDN anywhere.
-11. **External link hardening:** WhatsApp links use
-    `rel="noopener noreferrer"`; phone number is digits-only before building
-    the `wa.me` URL.
-12. **Secrets scan:** no API keys, tokens, private keys or credentials in code
-    other than the intentional published demo logins in `data.js` / README.
-
-## Known limits — production backend required
-
-This remains a front-end prototype: data and passwords live in the browser's
-`localStorage` in plain text, role checks are client-side, and the bot check /
-lockout can be bypassed by anyone with browser dev tools. Before storing real
-patient data, move to a backend (Laravel + MySQL recommended) with:
-
-- Hashed passwords (bcrypt/argon2), server-side sessions, CSRF protection
-- Server-side role authorization on every request (never trust the client)
-- Real Google/Facebook OAuth, server-side captcha (e.g. Turnstile) + rate limit
-- HTTPS everywhere, security headers at server level (HSTS, frame-ancestors)
-- Audit logs, automated encrypted backups, remove demo accounts + `noindex`
+## SaaS multi-clinic security
+- Super Admin (`role='superadmin'`, `clinic_id=NULL`) is global and exempt
+  from clinic pause; only Super Admin can call `api/saas.php` write actions
+  (create/update/pay/pause/activate/delete/switch), all CSRF-protected.
+- Clinic pause/expiry is enforced **server-side** at login, OAuth callback
+  and every authenticated API call (`hm_require_login` →
+  `hm_assert_clinic_access`), not just hidden in the UI. Permanent plan
+  never expires; monthly expiry is computed from `paid_until`.
+- Tenant isolation: every data table carries `clinic_id`; state sync
+  deletes/inserts only the session clinic's rows; users list/delete, center
+  settings, dashboard, resource CRUD and backup export/import are all
+  clinic-scoped. Clinic Admin cannot create a Super Admin, reset another
+  clinic's (or Super Admin's) password, or touch other clinics' users.
+- Public clinic list for signup exposes only id/name/slug of active clinics.
+- Before selling: change `superadmin` + all demo passwords, delete the
+  paused demo clinic or keep it paused, delete `install.php`.
